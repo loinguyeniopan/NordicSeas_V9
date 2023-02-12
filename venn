@@ -1,0 +1,50 @@
+# Load required packages
+library(VennDiagram)
+
+# Load ASV table
+data <- read.table("ASV_table.txt", header = T, row.names = 1)
+
+# Remove ASV with total = 0 in all samples
+subset_data <- data[rowSums(data) > 0, ]
+
+# Calculate the number of ASV and number of reads in each sample
+sample1 <- subset_data[, 1]
+sample2 <- subset_data[, 2]
+sample3 <- subset_data[, 3]
+sample4 <- subset_data[, 4]
+
+# Create the four circle Venn diagram
+venn.plot <- draw.quad.venn(area1 = length(sample1), area2 = length(sample2), 
+                            area3 = length(sample3), area4 = length(sample4), 
+                            cross.area12 = length(intersect(sample1, sample2)), 
+                            cross.area13 = length(intersect(sample1, sample3)), 
+                            cross.area14 = length(intersect(sample1, sample4)), 
+                            cross.area23 = length(intersect(sample2, sample3)), 
+                            cross.area24 = length(intersect(sample2, sample4)), 
+                            cross.area34 = length(intersect(sample3, sample4)), 
+                            n12 = length(union(sample1, sample2)), 
+                            n13 = length(union(sample1, sample3)), 
+                            n14 = length(union(sample1, sample4)), 
+                            n23 = length(union(sample2, sample3)), 
+                            n24 = length(union(sample2, sample4)), 
+                            n34 = length(union(sample3, sample4)), 
+                            n = length(union(union(sample1, sample2), union(sample3, sample4))), 
+                            category = c("Sample 1", "Sample 2", "Sample 3", "Sample 4"), 
+                            fill = c("red", "blue", "green", "yellow"), 
+                            alpha = 0.50)
+
+# Add the number of ASV and number of reads to the Venn diagram
+venn.diagram(venn.plot, cex = 0.8, fontfamily = "serif", 
+             label.col = c("red", "blue", "green", "yellow"), 
+             label.cex = 0.6, cat.col = c("red", "blue", "green", "yellow"), 
+             cat.cex = 0.8, main = "Sample Comparison")
+
+# Extract the table of ASV from each area
+sample1_only <- subset_data[sample1 == 1 & sample2 == 0 & sample3 == 0 & sample4 == 0, ]
+sample2_only <- subset_data[sample1 == 0 & sample2 == 1 & sample3 == 0 & sample4 == 0, ]
+sample3_only <- subset_data[sample1 == 0 & sample2 == 0 & sample3 == 1 & sample4 == 0, ]
+sample4_only <- subset_data[sample1 == 0 & sample2 == 0 & sample3 == 0 & sample4 == 1, ]
+
+
+overlap_12 <- intersect(sample1, sample2)
+ASV_table_overlap_12 <- ASV_table[ASV_table$ASV %in% overlap_12,]
