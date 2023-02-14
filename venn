@@ -1,50 +1,66 @@
 # Load required packages
+library(vegan)
 library(VennDiagram)
-
-# Load ASV table
-data <- read.table("ASV_table.txt", header = T, row.names = 1)
-
-# Remove ASV with total = 0 in all samples
-subset_data <- data[rowSums(data) > 0, ]
-
-# Calculate the number of ASV and number of reads in each sample
-sample1 <- subset_data[, 1]
-sample2 <- subset_data[, 2]
-sample3 <- subset_data[, 3]
-sample4 <- subset_data[, 4]
-
-# Create the four circle Venn diagram
-venn.plot <- draw.quad.venn(area1 = length(sample1), area2 = length(sample2), 
-                            area3 = length(sample3), area4 = length(sample4), 
-                            cross.area12 = length(intersect(sample1, sample2)), 
-                            cross.area13 = length(intersect(sample1, sample3)), 
-                            cross.area14 = length(intersect(sample1, sample4)), 
-                            cross.area23 = length(intersect(sample2, sample3)), 
-                            cross.area24 = length(intersect(sample2, sample4)), 
-                            cross.area34 = length(intersect(sample3, sample4)), 
-                            n12 = length(union(sample1, sample2)), 
-                            n13 = length(union(sample1, sample3)), 
-                            n14 = length(union(sample1, sample4)), 
-                            n23 = length(union(sample2, sample3)), 
-                            n24 = length(union(sample2, sample4)), 
-                            n34 = length(union(sample3, sample4)), 
-                            n = length(union(union(sample1, sample2), union(sample3, sample4))), 
-                            category = c("Sample 1", "Sample 2", "Sample 3", "Sample 4"), 
-                            fill = c("red", "blue", "green", "yellow"), 
-                            alpha = 0.50)
-
-# Add the number of ASV and number of reads to the Venn diagram
-venn.diagram(venn.plot, cex = 0.8, fontfamily = "serif", 
-             label.col = c("red", "blue", "green", "yellow"), 
-             label.cex = 0.6, cat.col = c("red", "blue", "green", "yellow"), 
-             cat.cex = 0.8, main = "Sample Comparison")
-
-# Extract the table of ASV from each area
-sample1_only <- subset_data[sample1 == 1 & sample2 == 0 & sample3 == 0 & sample4 == 0, ]
-sample2_only <- subset_data[sample1 == 0 & sample2 == 1 & sample3 == 0 & sample4 == 0, ]
-sample3_only <- subset_data[sample1 == 0 & sample2 == 0 & sample3 == 1 & sample4 == 0, ]
-sample4_only <- subset_data[sample1 == 0 & sample2 == 0 & sample3 == 0 & sample4 == 1, ]
+library(dplyr)
+library(ggplot2)
 
 
-overlap_12 <- intersect(sample1, sample2)
-ASV_table_overlap_12 <- ASV_table[ASV_table$ASV %in% overlap_12,]
+# Load ASV table into R
+ASV_table = read.csv("KH01.csv", header = TRUE, row.names = 1)
+
+# Subset the data to keep only the ASVs with total greater than 0 in all samples
+subset_data <- ASV_table[rowSums(ASV_table) > 0, ]
+ASV_table = subset_data 
+
+# Create a vector of the number of reads for each ASV
+read_counts <- rowSums(ASV_table)
+
+# Create a list of the ASV names in each circle
+asv_lists <- list(
+  A = rownames(ASV_table)[ASV_table[,1] > 0],
+  B = rownames(ASV_table)[ASV_table[,2] > 0],
+  C = rownames(ASV_table)[ASV_table[,3] > 0],
+  D = rownames(ASV_table)[ASV_table[,4] > 0]
+)
+
+# Create the Venn diagram
+venn.plot <- draw.quad.venn(
+  area1 = length(asv_lists$A),
+  area2 = length(asv_lists$B),
+  area3 = length(asv_lists$C),
+  area4 = length(asv_lists$D),
+  n12 = length(intersect(asv_lists$A, asv_lists$B)),
+  n13 = length(intersect(asv_lists$A, asv_lists$C)),
+  n14 = length(intersect(asv_lists$A, asv_lists$D)),
+  n23 = length(intersect(asv_lists$B, asv_lists$C)),
+  n24 = length(intersect(asv_lists$B, asv_lists$D)),
+  n34 = length(intersect(asv_lists$C, asv_lists$D)),
+  n123 = length(intersect(asv_lists$A, intersect(asv_lists$B, asv_lists$C))),
+  n124 = length(intersect(asv_lists$A, intersect(asv_lists$B, asv_lists$D))),
+  n134 = length(intersect(asv_lists$A, intersect(asv_lists$C, asv_lists$D))),
+  n234 = length(intersect(asv_lists$B, intersect(asv_lists$C, asv_lists$D))),
+  n1234 = length(intersect(asv_lists$A, intersect(asv_lists$B, intersect(asv_lists$C, asv_lists$D)))),
+  category = c("KH01_01", "KH01_02", "KH01_03", "KH01_04"),
+  fill = c("dodgerblue", "goldenrod1", "darkorchid1", "green"),
+  alpha = rep(0.5, 4),
+  lty = "blank",
+  cex = 2,
+  fontface = "bold",
+  cat.cex = 1.5
+)
+
+# Get the ASV lists for each overlap area
+AB <- intersect(asv_lists$A, asv_lists$B)
+AC <- intersect(asv_lists$A, asv_lists$C)
+AD <- intersect(asv_lists$A, asv_lists$D)
+BC <- intersect(asv_lists$B, asv_lists$C)
+BD <- intersect(asv_lists$B, asv_lists$D)
+CD <- intersect(asv_lists$C, asv_lists$D)
+ABC <- intersect(AB, asv_lists$C)
+ABD <- intersect(AB, asv_lists$D)
+ACD <- intersect(AC, asv_lists$D)
+BCD <- intersect(BC, asv_lists$D)
+ABCD <- intersect(ABC, asv_lists$D)
+
+# Save the ASV lists as CSV files
+write.csv(ABCD, file = "ABCD.csv", row.names = FALSE)
