@@ -24,3 +24,18 @@ merged_table1 <- merged_table1[order(merged_table1$ID),]
 # Save the merged table as a CSV file
 write.csv(merged_table1, file = "merged_table.csv", row.names = FALSE)
 
+
+#if merge did not work, update the index
+
+# Merge the two tables based on the ASV_ID column
+merged_table <- merge(ASV_row.name, decon_table, by = "ASV_ID", all = TRUE)
+merged_table1 <- merge(merged_table, otus_removed, by = "ASV_ID", all = TRUE)
+
+index <- match(merged_table1$ASV_ID, ASV_table$ASV_ID)
+
+# Merge the two tables based on the ASV_ID column
+merged_table2 <- merged_table1[order(index),]
+
+# Save the merged table as a CSV file
+write.csv(merged_table2, file = "merged_table.csv", row.names = FALSE)
+
