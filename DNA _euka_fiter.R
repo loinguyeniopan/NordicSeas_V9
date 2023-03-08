@@ -20,7 +20,7 @@ extract_euk_seqs_v9<-function(seqs){
   dna = DNAStringSet(seq)
   
   writeXStringSet(dna,'onlyeuks.fasta') }
-
+extract_euk_seqs_v9("file.name")
 
 # Define a regular expression to match the pattern at the beginning of each sequence
 pattern <- "^GTCG"
