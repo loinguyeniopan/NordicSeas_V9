@@ -15,5 +15,3 @@ Use R 4.3 or later with `vegan`, `ggplot2`, and `ggrepel` installed.
 ## Data availability
 
 This repository contains analysis code only. Raw 18S-V9 amplicon reads are available through NCBI SRA BioProject `PRJNA1044761`; supporting data and study details are available with the published article.
-
-To run the scripts locally, create `data/raw/` containing `asv_counts.csv` (samples × ASVs) and `sample_metadata.csv`. Metadata must use matching sample IDs and include `sample_type` with one of: `surface_water`, `100m_water`, `bottom_water`, or `sediment`.
