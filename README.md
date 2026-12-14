@@ -19,8 +19,6 @@ The scripts are ordered by the study workflow and the main-figure sequence where
 - `06_pr2_similarity_curve.R` - reference-similarity diagnostics against PR2.
 - `07_exploratory_css_nmds.R` - exploratory CSS normalization and NMDS plots.
 
-Scripts `00`, `06`, and `07` support preprocessing, quality assessment, or exploratory work and do not map one-to-one to a main-paper figure.
-
 ## Requirements
 
 Use R 4.3 or later. Package requirements vary by script and are declared at the beginning of each file. Core packages include `vegan`, `ggplot2`, `dplyr`/`tidyverse`, `metagenomeSeq`, `DECIPHER`, `VennDiagram`, `treemap`, and `maps`.
