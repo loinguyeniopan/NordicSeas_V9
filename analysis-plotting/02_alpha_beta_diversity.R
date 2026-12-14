@@ -1,3 +1,6 @@
+## 02 — Alpha and beta diversity
+## Calculates diversity indices, CSS normalization, and Bray–Curtis NMDS across sample types.
+
 library (vegan)
 library(tidyverse)
 library(ggplot2)

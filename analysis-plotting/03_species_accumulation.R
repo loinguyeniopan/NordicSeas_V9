@@ -1,3 +1,6 @@
+## 03 — Species accumulation curves
+## Compares ASV accumulation among surface water, 100 m water, bottom water, and sediment.
+
 library(vegan)
 
 asv1 <- read.csv("type_sample1.csv", row.names = 1, header= TRUE)

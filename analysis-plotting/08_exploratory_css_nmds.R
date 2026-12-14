@@ -1,3 +1,6 @@
+## 08 — Exploratory CSS normalization and NMDS
+## Contains exploratory normalization, ordination, and ASV read-abundance plots.
+
 library(vegan)
 library(metagenomeSeq)
 library(devtools)

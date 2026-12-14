@@ -1,3 +1,6 @@
+## 06 — PR2 similarity diagnostics
+## Summarizes ASV and read-abundance similarity to the best PR2 reference-database hit.
+
 library(tidyverse)
 library(dplyr)
 
