@@ -6,7 +6,16 @@ This repository contains the downstream R analyses for Nguyen et al. (2024), *Ta
 
 The study compared 18S-V9 eDNA communities from surface water, 100 m water, bottom water, and surface sediment at 24 Nordic Seas stations. It assessed how plankton diversity is recorded in sediment DNA archives and how taxonomic composition and abundance differ between the water column and seafloor.
 
-The `analysis-plotting/` directory contains a concise, numbered workflow for input validation, alpha diversity, Bray–Curtis NMDS, species accumulation, and ASV overlap among the four sample types.
+The `analysis-plotting/` directory follows the paper workflow:
+
+- `01_eukaryote_filtering.R` — eukaryotic V9 sequence filtering and ASV preparation;
+- `02_alpha_beta_diversity.R` — alpha diversity, CSS normalization, and NMDS;
+- `03_species_accumulation.R` — species-accumulation curves;
+- `04_asv_overlap_venn.R` — ASV overlap among sample types;
+- `05_taxonomic_treemap.R` — taxonomic composition treemaps;
+- `06_pr2_similarity_curve.R` — similarity diagnostics against PR2;
+- `07_station_map.R` — station map; and
+- `08_exploratory_css_nmds.R` — exploratory CSS normalization and NMDS plots.
 
 ## Requirements
 
