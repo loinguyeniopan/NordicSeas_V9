@@ -1,4 +1,4 @@
-source("r-script/00_functions.R")
+source("analysis-plotting/00_functions.R")
 make_dirs()
 
 counts <- read_counts("data/raw/asv_counts.csv")

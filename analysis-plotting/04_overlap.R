@@ -1,4 +1,4 @@
-source("r-script/00_functions.R")
+source("analysis-plotting/00_functions.R")
 load_packages("ggplot2"); make_dirs()
 counts <- read_counts("data/processed/asv_counts_validated.csv")
 metadata <- read_metadata("data/processed/sample_metadata_validated.csv", rownames(counts))

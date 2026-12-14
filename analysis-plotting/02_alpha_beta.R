@@ -1,4 +1,4 @@
-source("r-script/00_functions.R")
+source("analysis-plotting/00_functions.R")
 load_packages(c("vegan", "ggplot2", "ggrepel"))
 make_dirs()
 
