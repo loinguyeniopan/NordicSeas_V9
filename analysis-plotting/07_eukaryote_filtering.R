@@ -1,4 +1,4 @@
-## 01 — Eukaryote filtering and ASV preparation
+## 07 — Eukaryote filtering and ASV preparation
 ## Filters V9 representative sequences using the eukaryotic signature and prepares ASV lists.
 
 library(DECIPHER)

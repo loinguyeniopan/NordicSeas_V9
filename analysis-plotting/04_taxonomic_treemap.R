@@ -1,4 +1,4 @@
-## 05 — Taxonomic composition treemaps
+## 04 — Taxonomic composition treemaps
 ## Visualizes taxonomic composition in surface, 100 m, bottom-water, and sediment samples.
 
 # Load the treemap package

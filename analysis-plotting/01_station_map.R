@@ -1,4 +1,4 @@
-## 07 — Station map
+## 01 — Station map
 ## Maps Nordic Seas sampling stations and their water depths.
 
 library(ggplot2)

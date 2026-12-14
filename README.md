@@ -8,13 +8,13 @@ The study compared 18S-V9 eDNA communities from surface water, 100 m water, bott
 
 The `analysis-plotting/` directory follows the paper workflow:
 
-- `01_eukaryote_filtering.R` — eukaryotic V9 sequence filtering and ASV preparation;
-- `02_alpha_beta_diversity.R` — alpha diversity, CSS normalization, and NMDS;
-- `03_species_accumulation.R` — species-accumulation curves;
-- `04_asv_overlap_venn.R` — ASV overlap among sample types;
-- `05_taxonomic_treemap.R` — taxonomic composition treemaps;
+- `01_station_map.R` — Figure 1 station map;
+- `02_alpha_beta_diversity.R` — Figure 2 alpha diversity and NMDS;
+- `03_species_accumulation.R` — Figure 2 ASV accumulation curves;
+- `04_taxonomic_treemap.R` — Figure 2 taxonomic composition;
+- `05_asv_overlap_venn.R` — Figure 3 ASV overlap among sample types;
 - `06_pr2_similarity_curve.R` — similarity diagnostics against PR2;
-- `07_station_map.R` — station map; and
+- `07_eukaryote_filtering.R` — eukaryotic V9 sequence filtering and ASV preparation; and
 - `08_exploratory_css_nmds.R` — exploratory CSS normalization and NMDS plots.
 
 ## Requirements
