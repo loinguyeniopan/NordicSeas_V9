@@ -26,3 +26,7 @@ Use R 4.3 or later. Package requirements vary by script and are declared at the 
 ## Data availability
 
 This repository contains analysis code only. Raw 18S-V9 amplicon reads are available through NCBI SRA BioProject `PRJNA1044761`; supporting data and study details are available with the published article.
+
+## License
+
+This repository is licensed under the [GNU Affero General Public License v3.0](LICENSE).
